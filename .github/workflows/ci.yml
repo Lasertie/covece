@@ -50,8 +50,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-22.04  # glibc ancienne : l'AppImage marche sur plus de distributions
-            nom: COVECE-x86_64.AppImage
+          - os: ubuntu-22.04  # glibc ancienne : marche sur plus de distributions
+            nom: covece-linux-x86_64  # + COVECE-x86_64.AppImage, tirée du même dossier
           - os: windows-latest
             nom: covece-windows-x86_64.exe
           - os: macos-15  # Arm64 ; paquet .app (seule façon correcte pour une interface sur macOS)
@@ -75,10 +75,10 @@ jobs:
       - name: Compilation Nuitka
         shell: bash
         run: |
-          # Linux : dossier (standalone) mis ensuite en AppImage ; Windows : un seul .exe ;
-          # macOS : paquet .app zippé
+          # Linux : un seul fichier, et l'AppImage faite du dossier que Nuitka garde ;
+          # Windows : un seul .exe ; macOS : paquet .app zippé
           case "$RUNNER_OS" in
-            Linux) extra="--mode=standalone --output-filename=covece-app" ;;  # covece/ = ressources
+            Linux) extra="--mode=onefile --output-filename=${{ matrix.nom }}" ;;
             Windows) extra="--mode=onefile --output-filename=${{ matrix.nom }} --windows-console-mode=disable" ;;
             macOS) extra="--mode=app --macos-app-name=COVECE" ;;
           esac
@@ -94,12 +94,14 @@ jobs:
           if [ "$RUNNER_OS" = "Linux" ]; then
             # pas de FUSE sur les serveurs : appimagetool s'extrait puis s'exécute
             APPIMAGE_EXTRACT_AND_RUN=1 APPIMAGETOOL=$PWD/appimagetool \
-              packaging/appimage.sh build/covece_app.dist "build/${{ matrix.nom }}"
+              packaging/appimage.sh build/covece_app.dist build/COVECE-x86_64.AppImage
           fi
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.nom }}
-          path: build/${{ matrix.nom }}
+          path: |
+            build/${{ matrix.nom }}
+            build/*.AppImage
 
   paquets:
     needs: tests
@@ -138,7 +140,8 @@ jobs:
           prestation.
 
           Exécutables compilés (Nuitka), un fichier par système, sans Python à installer :
-          - Linux : `chmod +x COVECE-x86_64.AppImage && ./COVECE-x86_64.AppImage`
+          - Linux : `covece-linux-x86_64` (un seul fichier) ou `COVECE-x86_64.AppImage`
+            (avec icône et lanceur) ; `chmod +x` puis lancer
           - Windows : `covece-windows-x86_64.exe` (non signé : Windows peut avertir)
           - macOS (Apple Silicon) : décompresser `covece-macos-arm64.zip`, puis clic droit
             sur l'application → Ouvrir (non signée)

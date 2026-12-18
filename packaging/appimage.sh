@@ -15,9 +15,14 @@ trap 'rm -rf "$travail"' EXIT
 appdir="$travail/COVECE.AppDir"
 mkdir -p "$appdir/usr/bin"
 cp -a "$dist"/. "$appdir/usr/bin/"
-# exécutable nommé covece-app : « covece/ » est déjà le dossier des ressources du paquet
+# exécutable nommé covece-app (« covece/ » est déjà le dossier des ressources du paquet) ;
+# un dossier laissé par une compilation « onefile » contient à la place un seul « *.bin »
 exe="$appdir/usr/bin/covece-app"
-[ -f "$exe" ] && [ -x "$exe" ] || { echo "exécutable covece-app absent de $dist" >&2; exit 1; }
+if [ ! -f "$exe" ]; then
+  bins=("$appdir"/usr/bin/*.bin)
+  if [ ${#bins[@]} -eq 1 ] && [ -f "${bins[0]}" ]; then mv "${bins[0]}" "$exe"; fi
+fi
+[ -f "$exe" ] && [ -x "$exe" ] || { echo "exécutable absent de $dist" >&2; exit 1; }
 
 cat > "$appdir/AppRun" <<'FIN'
 #!/bin/sh

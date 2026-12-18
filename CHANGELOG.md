@@ -3,8 +3,8 @@
 ## Non publié
 
 - Intégration continue (GitHub Actions) : pyflakes et tests (Python 3.11 et 3.13) à chaque
-  envoi. Pour chaque tag `v*` : exécutables compilés par Nuitka (AppImage Linux, .exe
-  Windows, .app macOS),
+  envoi. Pour chaque tag `v*` : exécutables compilés par Nuitka (Linux : fichier unique
+  et AppImage ; .exe Windows ; .app macOS),
   paquets wheel et sdist, version GitHub créée avec ces fichiers.
 - Tests et documentation : valeurs tirées des tables de Composer remplacées par des
   valeurs inventées au même format (aucune donnée de Composer dans le dépôt).

@@ -33,8 +33,8 @@ complet du SVG.
 
 ### Exécutable compilé
 
-Chaque version publiée (page *Releases* du dépôt) contient une AppImage pour Linux
-x86_64, un `.exe` pour Windows x86_64 et une application `.app` (zippée) pour macOS
+Chaque version publiée (page *Releases* du dépôt) contient pour Linux x86_64 un
+exécutable en un seul fichier et une AppImage (icône et lanceur intégrés), un `.exe` pour Windows x86_64 et une application `.app` (zippée) pour macOS
 Apple Silicon, compilés par
 [Nuitka](https://nuitka.net) : le code Python est traduit en C puis compilé ; aucun
 Python n'est à installer. Les exécutables ne sont pas signés.
@@ -51,8 +51,8 @@ exécutable d'environ 57 Mo) :
   --output-filename=covece packaging/covece_app.py
 ```
 
-AppImage à partir du dossier compilé en mode `--mode=standalone
---output-filename=covece-app` (`appimagetool` et `rsvg-convert` nécessaires) :
+AppImage à partir du dossier `covece_app.dist` que la compilation ci-dessus laisse à côté
+de l'exécutable (`appimagetool` et `rsvg-convert` nécessaires) :
 `packaging/appimage.sh covece_app.dist COVECE-x86_64.AppImage`.
 
 Publier une version : mettre à jour `__version__` et le CHANGELOG, puis
