@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 128" width="400" height="128">
+  <title>COVECE</title>
+  <!-- Logo avec le nom, pour fond clair (README, fiche de réglage) -->
+  <path d="M 10 64 Q 64 2 118 64 Q 64 126 10 64 Z" fill="none" stroke="#11181f"
+        stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="48" cy="64" r="12" fill="#11181f"/>
+  <g fill="none" stroke="#f06a1f" stroke-width="7" stroke-linecap="round">
+    <path d="M 65.4 50.4 A 22 22 0 0 1 65.4 77.6"/>
+    <path d="M 74.8 43.1 A 34 34 0 0 1 74.8 84.9"/>
+  </g>
+  <text x="140" y="84" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="56"
+        font-weight="700" letter-spacing="6" fill="#11181f">COVECE</text>
+</svg>

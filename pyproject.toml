@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "covece"
+dynamic = ["version"]
+description = "Prédiction acoustique open source pour line arrays et subs (salle, interférences, réflexions, accroche estimée)"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6>=6.6",
+    "pyqtgraph>=0.13.7",
+    "PyOpenGL>=3.1",
+    "numpy>=1.26",
+]
+keywords = ["acoustique", "line array", "sonorisation", "simulation", "subwoofer"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Natural Language :: French",
+    "Environment :: X11 Applications :: Qt",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyflakes>=3"]
+
+[project.gui-scripts]
+covece = "covece.__main__:main"
+scene-sonore = "covece.__main__:main"  # ancien nom
+
+[tool.setuptools.dynamic]
+version = { attr = "covece.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+covece = ["ressources/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

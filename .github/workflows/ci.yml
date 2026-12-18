@@ -1,0 +1,67 @@
+# Tests à chaque envoi ; paquets Python (wheel + sdist) attachés à chaque version (tag v*).
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    env:
+      QT_QPA_PLATFORM: offscreen  # interface testée sans écran (pas de rendu 3D)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Bibliothèques système de Qt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0 \
+            libfontconfig1 libdbus-1-3
+      - run: pip install -e ".[dev]"
+      - run: python -m pyflakes src tests
+      - run: python -m pytest -q
+
+  paquets:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install build
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquets
+          path: dist/*
+
+  version:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: paquets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquets
+          path: dist
+      - name: Publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "Voir CHANGELOG.md. Estimations NON validées ; aucune accroche certifiée."

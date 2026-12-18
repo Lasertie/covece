@@ -1,0 +1,165 @@
+{
+  "salle": {
+    "largeur": 30.0,
+    "profondeur": 40.0,
+    "hauteur": 12.0,
+    "ordre": 1,
+    "sol": "Public",
+    "plafond": "Béton",
+    "mur_gauche": "Béton",
+    "mur_droit": "Béton",
+    "mur_scene": "Rideau lourd",
+    "mur_fond": "Béton",
+    "gradin_debut": 25.0,
+    "gradin_pente": 0.0
+  },
+  "scenes": [
+    {
+      "nom": "Scène principale",
+      "x0": 0.0,
+      "y0": 0.0,
+      "rotation": 0.0,
+      "plateau_largeur": 12.0,
+      "plateau_profondeur": 8.0,
+      "plateau_hauteur": 1.2,
+      "plateau_avant": 9.0,
+      "actif": true,
+      "line_arrays": [
+        {
+          "nom": "LA gauche",
+          "modele": "Module générique",
+          "modules": 8,
+          "angles": [
+            0.0,
+            1.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            6.0
+          ],
+          "x": -7.0,
+          "y": 8.5,
+          "z": 8.0,
+          "azimut": 0.0,
+          "site": 2.0,
+          "delai_ms": 0.0,
+          "dephasage": 0.0,
+          "inverse": false,
+          "gain_db": 0.0,
+          "flybar": "Aucun",
+          "accroche": "Site libre (2 points ou réglage manuel)",
+          "trou": "",
+          "jeu_prises": 1,
+          "angle_flybar": 0.0,
+          "actif": true
+        },
+        {
+          "nom": "LA droit",
+          "modele": "Module générique",
+          "modules": 8,
+          "angles": [
+            0.0,
+            1.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            6.0
+          ],
+          "x": 7.0,
+          "y": 8.5,
+          "z": 8.0,
+          "azimut": 0.0,
+          "site": 2.0,
+          "delai_ms": 0.0,
+          "dephasage": 0.0,
+          "inverse": false,
+          "gain_db": 0.0,
+          "flybar": "Aucun",
+          "accroche": "Site libre (2 points ou réglage manuel)",
+          "trou": "",
+          "jeu_prises": 1,
+          "angle_flybar": 0.0,
+          "actif": true
+        }
+      ],
+      "subs": [
+        {
+          "nom": "Sub gauche",
+          "modele": "Sub générique",
+          "x": -1.0,
+          "y": 9.4,
+          "z": 0.3,
+          "azimut": 0.0,
+          "rejet_arriere_db": 0.0,
+          "delai_ms": 0.0,
+          "dephasage": 0.0,
+          "inverse": false,
+          "gain_db": 0.0,
+          "actif": true
+        },
+        {
+          "nom": "Sub droit",
+          "modele": "Sub générique",
+          "x": 1.0,
+          "y": 9.4,
+          "z": 0.3,
+          "azimut": 0.0,
+          "rejet_arriere_db": 0.0,
+          "delai_ms": 0.0,
+          "dephasage": 0.0,
+          "inverse": false,
+          "gain_db": 0.0,
+          "actif": true
+        }
+      ]
+    }
+  ],
+  "auditeur": {
+    "x": 4.0,
+    "y": 20.0,
+    "oreille": 1.6
+  },
+  "reglages": {
+    "temperature": 20.0,
+    "humidite": 50.0,
+    "absorption_air": true,
+    "croisement": true,
+    "f_croisement": 90.0,
+    "resolution": 0.5,
+    "mode_avance": false
+  },
+  "mesures": [],
+  "obstacles": [
+    {
+      "nom": "Régie façade",
+      "x": 0.0,
+      "y": 24.0,
+      "z": 0.0,
+      "largeur": 4.0,
+      "profondeur": 3.0,
+      "hauteur": 2.5,
+      "rotation": 0.0,
+      "actif": true
+    }
+  ],
+  "plans": [
+    {
+      "nom": "Balayage des hauteurs",
+      "orientation": "Horizontal",
+      "position": 1.6,
+      "visible": true,
+      "opacite": 0.7,
+      "balayage": true,
+      "debut": 0.0,
+      "fin": 12.0,
+      "vitesse": 1.0,
+      "aller_retour": true,
+      "pas": 1.0,
+      "resolution": 0.5
+    }
+  ],
+  "dossier_composer": "",
+  "version": 2
+}

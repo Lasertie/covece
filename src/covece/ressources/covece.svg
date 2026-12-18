@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>COVECE</title>
+  <!-- Icône : un œil dont la pupille émet des ondes sonores (« ce qu'on voit est ce qu'on entend ») -->
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="#11181f"/>
+  <path d="M 10 64 Q 64 2 118 64 Q 64 126 10 64 Z" fill="none" stroke="#eaf0f4"
+        stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="48" cy="64" r="12" fill="#eaf0f4"/>
+  <g fill="none" stroke="#ff7a2f" stroke-width="7" stroke-linecap="round">
+    <path d="M 65.4 50.4 A 22 22 0 0 1 65.4 77.6"/>
+    <path d="M 74.8 43.1 A 34 34 0 0 1 74.8 84.9"/>
+  </g>
+</svg>

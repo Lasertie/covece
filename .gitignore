@@ -1,0 +1,24 @@
+# Données de dBTechnologies Composer : ne JAMAIS les intégrer au dépôt (licence)
+ini/
+images/
+icons/
+*.ini
+*Composer*/
+dbc_setup*.exe
+
+# Environnement et fichiers générés
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Projets personnels (les exemples du dépôt restent suivis)
+*.scene.json
+!exemples/*.scene.json
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

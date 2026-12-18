@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=COVECE
+Comment=What you see is what you hear — prédiction acoustique pour line arrays et subs
+Exec=covece %f
+Icon=covece
+Terminal=false
+Categories=AudioVideo;Audio;Science;Engineering;
+MimeType=application/json;
+Keywords=acoustique;line array;sonorisation;subwoofer;
