@@ -54,8 +54,8 @@ jobs:
             nom: covece-linux-x86_64
           - os: windows-latest
             nom: covece-windows-x86_64.exe
-          - os: macos-14
-            nom: covece-macos-arm64
+          - os: macos-14  # paquet .app (seule façon correcte pour une interface sur macOS)
+            nom: covece-macos-arm64.zip
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -70,15 +70,19 @@ jobs:
       - name: Compilation Nuitka
         shell: bash
         run: |
-          extra=""
-          if [ "$RUNNER_OS" = "Windows" ]; then extra="--windows-console-mode=disable"; fi
-          python -m nuitka --mode=onefile --assume-yes-for-downloads \
+          extra="--output-filename=${{ matrix.nom }}"
+          if [ "$RUNNER_OS" = "Windows" ]; then extra="$extra --windows-console-mode=disable"; fi
+          if [ "$RUNNER_OS" = "macOS" ]; then extra="--macos-app-name=COVECE"; fi
+          # « app » = un seul fichier sous Linux et Windows, paquet .app sous macOS
+          python -m nuitka --mode=app --assume-yes-for-downloads \
             --enable-plugin=pyside6 --include-qt-plugins=imageformats,iconengines \
             --include-package=pyqtgraph.opengl --include-package-data=covece \
             --nofollow-import-to=pytest --nofollow-import-to=pyqtgraph.examples \
             --nofollow-import-to=pyqtgraph.jupyter \
-            --output-dir=build --output-filename=${{ matrix.nom }} $extra \
-            packaging/covece_app.py
+            --output-dir=build $extra packaging/covece_app.py
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            ditto -c -k --keepParent build/*.app "build/${{ matrix.nom }}"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.nom }}
@@ -123,7 +127,8 @@ jobs:
           Exécutables compilés (Nuitka), un fichier par système, sans Python à installer :
           - Linux : `chmod +x covece-linux-x86_64 && ./covece-linux-x86_64`
           - Windows : `covece-windows-x86_64.exe` (non signé : Windows peut avertir)
-          - macOS (Apple Silicon) : `covece-macos-arm64` (non signé : clic droit → Ouvrir)
+          - macOS (Apple Silicon) : décompresser `covece-macos-arm64.zip`, puis clic droit
+            sur l'application → Ouvrir (non signée)
 
           Les données de dBTechnologies Composer ne sont pas incluses : l'application les
           lit dans votre propre installation. Modifications : voir CHANGELOG.md.
