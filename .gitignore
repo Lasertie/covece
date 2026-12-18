@@ -22,3 +22,9 @@ dist/
 # Réglages locaux de Claude Code
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+
+# Compilation Nuitka
+*.build/
+*.dist/
+*.onefile-build/
+nuitka-crash-report.xml

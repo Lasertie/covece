@@ -1,4 +1,12 @@
-# Tests à chaque envoi ; paquets Python (wheel + sdist) attachés à chaque version (tag v*).
+# COVECE : vérification, compilation et publication.
+#
+# À chaque envoi sur main et à chaque demande de fusion : pyflakes et tests.
+# À chaque tag « v* » (ex. git tag v0.2.0 && git push origin v0.2.0), en plus :
+#   - compilation native par Nuitka (Python traduit en C puis compilé) pour Linux,
+#     Windows et macOS : un seul fichier exécutable par système, sans Python à installer ;
+#   - paquets Python (wheel et sdist) ;
+#   - création d'une version (release) GitHub avec tous ces fichiers attachés.
+# « Lancer le workflow » à la main (onglet Actions) compile aussi, sans publier.
 name: CI
 
 on:
@@ -35,6 +43,47 @@ jobs:
       - run: python -m pyflakes src tests
       - run: python -m pytest -q
 
+  compilation:
+    needs: tests
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04  # glibc ancienne : l'exécutable marche sur plus de distributions
+            nom: covece-linux-x86_64
+          - os: windows-latest
+            nom: covece-windows-x86_64.exe
+          - os: macos-14
+            nom: covece-macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends patchelf
+      # PyOpenGL 4 déclare un greffon « angle » que Nuitka 4.4 refuse : rester en 3.1
+      - run: pip install . "nuitka>=2.5" zstandard ordered-set "PyOpenGL<4"
+      - name: Compilation Nuitka
+        shell: bash
+        run: |
+          extra=""
+          if [ "$RUNNER_OS" = "Windows" ]; then extra="--windows-console-mode=disable"; fi
+          python -m nuitka --mode=onefile --assume-yes-for-downloads \
+            --enable-plugin=pyside6 --include-qt-plugins=imageformats,iconengines \
+            --include-package=pyqtgraph.opengl --include-package-data=covece \
+            --nofollow-import-to=pytest --nofollow-import-to=pyqtgraph.examples \
+            --nofollow-import-to=pyqtgraph.jupyter \
+            --output-dir=build --output-filename=${{ matrix.nom }} $extra \
+            packaging/covece_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.nom }}
+          path: build/${{ matrix.nom }}
+
   paquets:
     needs: tests
     runs-on: ubuntu-latest
@@ -52,16 +101,32 @@ jobs:
 
   version:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: paquets
+    needs: [compilation, paquets]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: paquets
-          path: dist
+          path: fichiers
+          merge-multiple: true
       - name: Publier la version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "Voir CHANGELOG.md. Estimations NON validées ; aucune accroche certifiée."
+        run: |
+          cat > notes.md <<'FIN'
+          **Estimations NON validées ; COVECE ne certifie aucune accroche.** Angles et
+          accroche se valident dans le logiciel du fabricant par le responsable de la
+          prestation.
+
+          Exécutables compilés (Nuitka), un fichier par système, sans Python à installer :
+          - Linux : `chmod +x covece-linux-x86_64 && ./covece-linux-x86_64`
+          - Windows : `covece-windows-x86_64.exe` (non signé : Windows peut avertir)
+          - macOS (Apple Silicon) : `covece-macos-arm64` (non signé : clic droit → Ouvrir)
+
+          Les données de dBTechnologies Composer ne sont pas incluses : l'application les
+          lit dans votre propre installation. Modifications : voir CHANGELOG.md.
+          FIN
+          gh release create "$GITHUB_REF_NAME" fichiers/* --title "COVECE $GITHUB_REF_NAME" \
+            --notes-file notes.md

@@ -28,6 +28,7 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pyflakes>=3"]
+build = ["nuitka>=2.5", "zstandard", "ordered-set"]  # exécutable compilé
 
 [project.gui-scripts]
 covece = "covece.__main__:main"

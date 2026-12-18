@@ -31,6 +31,29 @@ bureau est fourni dans `packaging/covece.desktop`. Pour son icône :
 `src/covece/ressources/covece.svg`), ou remplacer `Icon=covece` par le chemin
 complet du SVG.
 
+### Exécutable compilé
+
+Chaque version publiée (page *Releases* du dépôt) contient un exécutable par système
+(Linux x86_64, Windows x86_64, macOS Apple Silicon), compilé par
+[Nuitka](https://nuitka.net) : le code Python est traduit en C puis compilé ; aucun
+Python n'est à installer. Les exécutables ne sont pas signés.
+
+Compiler soi-même (Linux : `patchelf` et un compilateur C nécessaires ; environ 10 min,
+exécutable d'environ 57 Mo) :
+
+```bash
+.venv/bin/pip install -e ".[build]" "PyOpenGL<4"   # PyOpenGL 4 refusé par Nuitka 4.4
+.venv/bin/python -m nuitka --mode=onefile --enable-plugin=pyside6 \
+  --include-qt-plugins=imageformats,iconengines --include-package=pyqtgraph.opengl \
+  --include-package-data=covece --nofollow-import-to=pytest \
+  --nofollow-import-to=pyqtgraph.examples --nofollow-import-to=pyqtgraph.jupyter \
+  --output-filename=covece packaging/covece_app.py
+```
+
+Publier une version : mettre à jour `__version__` et le CHANGELOG, puis
+`git tag v0.2.0 && git push origin v0.2.0` ; le workflow `.github/workflows/ci.yml`
+teste, compile pour les trois systèmes et crée la version avec les fichiers attachés.
+
 Si la vue 3D reste noire sous Wayland : `QT_QPA_PLATFORM=xcb ./lancer.sh`.
 
 ## Interface
