@@ -33,8 +33,9 @@ complet du SVG.
 
 ### Exécutable compilé
 
-Chaque version publiée (page *Releases* du dépôt) contient un exécutable par système
-(Linux x86_64, Windows x86_64, macOS Apple Silicon), compilé par
+Chaque version publiée (page *Releases* du dépôt) contient une AppImage pour Linux
+x86_64, un `.exe` pour Windows x86_64 et une application `.app` (zippée) pour macOS
+Apple Silicon, compilés par
 [Nuitka](https://nuitka.net) : le code Python est traduit en C puis compilé ; aucun
 Python n'est à installer. Les exécutables ne sont pas signés.
 
@@ -49,6 +50,10 @@ exécutable d'environ 57 Mo) :
   --nofollow-import-to=pyqtgraph.examples --nofollow-import-to=pyqtgraph.jupyter \
   --output-filename=covece packaging/covece_app.py
 ```
+
+AppImage à partir du dossier compilé en mode `--mode=standalone
+--output-filename=covece-app` (`appimagetool` et `rsvg-convert` nécessaires) :
+`packaging/appimage.sh covece_app.dist COVECE-x86_64.AppImage`.
 
 Publier une version : mettre à jour `__version__` et le CHANGELOG, puis
 `git tag v0.2.0 && git push origin v0.2.0` ; le workflow `.github/workflows/ci.yml`

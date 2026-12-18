@@ -5,6 +5,6 @@ Comment=What you see is what you hear — prédiction acoustique pour line array
 Exec=covece %f
 Icon=covece
 Terminal=false
-Categories=AudioVideo;Audio;Science;Engineering;
+Categories=AudioVideo;Audio;Engineering;
 MimeType=application/json;
 Keywords=acoustique;line array;sonorisation;subwoofer;
